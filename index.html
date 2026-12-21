@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Your personal study dashboard">
+  <title>StudySpace — Your study dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudySpace home">
+        <span class="brand-mark">S</span>
+        <span><strong>StudySpace</strong><small>YOUR LEARNING SPACE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="courses"><span class="nav-icon">▤</span>My courses</button>
+        <button class="nav-item" data-page="planner"><span class="nav-icon">☷</span>Study planner</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">↗</span>Progress</button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▧</span>Notes & files</button>
+      </nav>
+      <div class="nav-label tools-label">TOOLS</div>
+      <nav class="nav-list" aria-label="Tools navigation">
+        <button class="nav-item" data-page="revision"><span class="nav-icon">↻</span>Revision</button>
+        <button class="nav-item" data-page="timer"><span class="nav-icon">◷</span>Study timer</button>
+        <button class="nav-item" data-page="exams"><span class="nav-icon">▣</span>Exam countdown</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-dot"></span><div><strong>Your data stays local</strong><small>Saved on this device</small></div></div>
+        <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
+        <div class="profile"><div class="avatar">S</div><div><strong>My workspace</strong><small>Personal account</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow" id="dateLine">YOUR STUDY OVERVIEW</div><h1>Good to see you <span class="wave">✦</span></h1><p class="muted">A little progress each day adds up. Let's make today count.</p></div>
+          <button class="primary-button" id="quickAddTask">＋ Add a task</button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Study time</span><span class="stat-icon lavender">◷</span></div><div class="stat-value" id="studyTimeStat">0h 0m</div><div class="stat-foot">Total tracked time</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon mint">✓</span></div><div class="stat-value" id="completedStat">0</div><div class="stat-foot">Across your workspace</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active courses</span><span class="stat-icon peach">▤</span></div><div class="stat-value" id="courseStat">0</div><div class="stat-foot">Courses you're learning</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Upcoming exams</span><span class="stat-icon blue">▣</span></div><div class="stat-value" id="examStat">0</div><div class="stat-foot" id="examFoot">No exams added yet</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel courses-panel">
+            <div class="panel-heading"><div><h2>My courses</h2><p class="muted">Keep an eye on your learning progress.</p></div><button class="text-button" data-goto="courses">View all <span>→</span></button></div>
+            <div id="coursePreview" class="course-list"></div>
+            <button class="add-course-inline" data-goto="courses">＋ Add a course</button>
+          </section>
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Today's tasks</h2><p class="muted">Your focus for today.</p></div><span class="count-pill" id="taskCount">0 tasks</span></div>
+            <div id="taskPreview" class="task-list"></div>
+            <button class="add-task-inline" id="addTaskInline">＋ Add a task</button>
+          </section>
+        </div>
+
+        <div class="bottom-grid">
+          <section class="panel week-panel">
+            <div class="panel-heading"><div><h2>This week</h2><p class="muted">Your study activity at a glance.</p></div><button class="text-button" data-goto="analytics">Details →</button></div>
+            <div class="week-chart" id="weekChart"></div>
+            <div class="chart-legend"><span><i></i> Study hours</span><span class="muted" id="weekTotal">0 hours this week</span></div>
+          </section>
+          <section class="panel focus-panel">
+            <div class="focus-orb">✧</div><div><div class="eyebrow">A NOTE TO SELF</div><h2>Show up for yourself.</h2><p class="muted">You don't have to do everything today. Just start with one thing.</p><button class="soft-button" data-goto="planner">Plan my day <span>→</span></button></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-courses">
+        <div class="page-heading"><div><div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>My courses</h1><p class="muted">Organise the subjects you're working through.</p></div><button class="primary-button" id="addCourseBtn">＋ Add course</button></div>
+        <div id="allCourses" class="course-grid"></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-heading"><div><div class="eyebrow">MAKE SPACE FOR WHAT MATTERS</div><h1>Study planner</h1><p class="muted">Plan tasks, set priorities and track deadlines.</p></div><button class="primary-button" id="plannerAddTask">＋ Add task</button></div>
+        <div class="panel"><h2>Weekly goal</h2><label>Hours per week <input id="goalHours" type="number" min="1" max="100" step="0.5"></label><div class="progress-track"><div class="progress-fill" id="goalFill"></div></div><p class="muted" id="goalText"></p></div>
+        <div class="panel"><h2>Next 7 days</h2><p class="muted">Choose your study days, then spread unscheduled and overdue tasks across them.</p><div class="filter-row" id="studyDays"></div><button class="soft-button" id="spreadTasks">Schedule my tasks</button><div id="schedule"></div></div>
+        <div class="panel"><h2>Break down a task</h2><label>Task <select id="splitTask"></select></label><textarea id="splitSteps" class="note-search" rows="4" placeholder="One smaller step per line"></textarea><button class="soft-button" id="splitBtn">Split into steps</button></div>
+        <p class="muted" id="plannerStats"></p>
+        <div class="filter-row" id="taskFilters"><button class="secondary-button active" data-filter="all">All</button><button class="secondary-button" data-filter="upcoming">Upcoming</button><button class="secondary-button" data-filter="overdue">Overdue</button><button class="secondary-button" data-filter="completed">Completed</button></div>
+        <div class="panel"><div class="panel-heading"><div><h2>All tasks</h2><p class="muted">Tick off each task as you finish it.</p></div></div><div id="allTasks" class="task-list planner-tasks"></div></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><div class="eyebrow">NOTICE YOUR PROGRESS</div><h1>Progress</h1><p class="muted">Your study activity, one session at a time.</p></div></div>
+        <div class="stat-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Total study time</span><span class="stat-icon lavender">◷</span></div><div class="stat-value" id="analyticsTime">0h 0m</div></article><article class="stat-card"><div class="stat-top"><span>Completed tasks</span><span class="stat-icon mint">✓</span></div><div class="stat-value" id="analyticsTasks">0</div></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Last 7 days</h2><p class="muted">Hours recorded per day.</p></div></div><div class="week-chart large-chart" id="analyticsChart"></div></div>
+        <div class="panel report-panel"><h2>Your weekly snapshot</h2><p class="muted" id="weeklyReport">Start a study session to see your weekly summary here.</p></div>
+        <div class="panel"><h2>Study habits</h2><p class="muted" id="habitStats"></p></div>
+        <div class="panel"><h2>Last 8 weeks</h2><div id="weeklyBars"></div></div>
+        <div class="panel"><h2>Last 6 months</h2><div id="monthlyBars"></div></div>
+        <div class="panel"><h2>Time by course</h2><div id="courseBars"></div></div>
+        <div class="panel year-panel">
+          <div class="panel-heading year-heading">
+            <div><h2>My Year in Studies</h2><p class="muted">Your study activity, day by day.</p></div>
+            <div class="year-controls"><button class="secondary-button" id="yearPrev" aria-label="Previous year">←</button><strong id="calendarYear">2026</strong><button class="secondary-button" id="yearNext" aria-label="Next year">→</button></div>
+          </div>
+          <div class="year-stats">
+            <div><strong id="yearStudyDays">0</strong><span>Study days</span></div>
+            <div><strong id="yearStudyHours">0h</strong><span>Study time</span></div>
+            <div><strong id="yearSessions">0</strong><span>Sessions</span></div>
+            <div><strong id="yearTasks">0</strong><span>Tasks completed</span></div>
+          </div>
+          <div class="calendar-scroll"><div class="year-calendar" id="yearCalendar" aria-label="Yearly study activity calendar"></div></div>
+          <div class="calendar-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div>
+          <div class="calendar-detail" id="calendarDetail">Select a day to see your study activity.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-heading"><div><div class="eyebrow">KEEP YOUR IDEAS CLOSE</div><h1>Notes & files</h1><p class="muted">Keep your notes and study materials together.</p></div><button class="primary-button" id="addNoteBtn">＋ New note</button></div>
+        <input id="noteSearch" class="note-search" type="search" placeholder="Search notes" aria-label="Search notes">
+        <div id="noteList" class="course-grid"></div>
+        <div class="panel files-panel">
+          <div class="panel-heading"><div><h2>Files</h2><p class="muted">PDFs and study material, up to 25 MB each. Files are not part of JSON backups, so keep the originals.</p></div><label class="secondary-button file-label">↑ Upload files<input type="file" id="fileUpload" multiple hidden></label></div>
+          <div id="fileList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-timer">
+        <div class="page-heading"><div><div class="eyebrow">FOCUS ON ONE THING</div><h1>Study timer</h1><p class="muted">Track your focused sessions. Every saved session adds to your yearly progress.</p></div></div>
+        <div class="timer-layout">
+          <section class="panel timer-panel">
+            <div class="timer-tabs">
+              <button class="timer-tab active" id="stopwatchTab" type="button">Stopwatch</button>
+              <button class="timer-tab" id="pomodoroTab" type="button">Pomodoro</button>
+            </div>
+            <div class="timer-mode-label" id="timerModeLabel">STOPWATCH</div>
+            <div class="timer-display" id="timerDisplay" aria-live="off">00:00:00</div>
+            <div class="timer-status" id="timerStatus">Ready when you are.</div>
+            <div class="timer-controls">
+              <button class="primary-button" id="timerStart" type="button">Start studying</button>
+              <button class="secondary-button" id="timerReset" type="button">Reset</button>
+              <button class="soft-button" id="timerSave" type="button" disabled>Save session</button>
+            </div>
+            <div class="timer-course-wrap">
+              <label for="timerCourse">What are you studying?</label>
+              <select id="timerCourse"><option value="">General / personal</option></select>
+            </div>
+            <p class="tiny-note" id="timerHint">Start the stopwatch when you begin. Save your session when you're done.</p>
+          </section>
+          <section class="panel timer-side">
+            <div class="eyebrow">TODAY'S FOCUS</div>
+            <div class="today-focus-time" id="todayFocusTime">0h 0m</div>
+            <p class="muted">Study time saved today</p>
+            <div class="timer-divider"></div>
+            <h2>How it works</h2>
+            <ul class="timer-help">
+              <li><strong>Stopwatch:</strong> tracks the time you spend studying.</li>
+              <li><strong>Pomodoro:</strong> focus and break lengths you can set in Settings.</li>
+              <li><strong>Save:</strong> records your focus time in your progress charts and yearly calendar.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="panel recent-sessions">
+          <div class="panel-heading"><div><h2>Recent sessions</h2><p class="muted">Your latest saved study sessions.</p></div></div>
+          <div id="recentSessions" class="recent-session-list"><div class="empty-small">Your saved sessions will appear here.</div></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-exams">
+        <div class="page-heading"><div><div class="eyebrow">KEEP IMPORTANT DATES IN VIEW</div><h1>Exam countdown</h1><p class="muted">Add exam dates and see how much time you have left.</p></div><button class="primary-button" id="addExamBtn">＋ Add exam</button></div>
+        <div id="examList" class="course-grid"></div>
+        <div id="pastExams"></div>
+      </section>
+
+      <section class="page" id="page-revision">
+        <div class="page-heading"><div><h1>Revision</h1><p class="muted">Revise topics on schedule, practise flashcards and record test scores.</p></div></div>
+        <div class="panel"><h2>Topics</h2><form class="rev-form" id="topicForm"><input id="topicName" required maxlength="60" placeholder="Topic name" aria-label="Topic name"><select id="topicCourse" aria-label="Course"></select><button class="soft-button">Add topic</button></form><div id="topicRows"></div></div>
+        <div class="panel"><h2>Flashcards</h2><form class="rev-form" id="cardForm"><select id="cardTopic" required aria-label="Topic"></select><input id="cardFront" required maxlength="300" placeholder="Question" aria-label="Question"><input id="cardBack" required maxlength="600" placeholder="Answer" aria-label="Answer"><button class="soft-button">Add card</button></form><div id="cardView"></div></div>
+        <div class="panel"><h2>Practice tests</h2><form class="rev-form" id="testForm"><select id="testTopic" required aria-label="Topic"></select><input id="testScore" type="number" min="0" step="0.5" required placeholder="Score" aria-label="Score"><input id="testMax" type="number" min="1" step="0.5" required placeholder="Out of" aria-label="Out of"><button class="soft-button">Record test</button></form><div id="testRows"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">YOUR SPACE, YOUR RULES</div><h1>Settings & backup</h1><p class="muted">Your data is stored in this browser on this device.</p></div></div>
+        <div class="panel backup-panel"><h2>Personalisation</h2><form id="prefsForm">
+          <div class="rev-form"><label>Your name <input id="prefName" maxlength="30"></label><label>Colour <select id="prefAccent"><option value="">Green</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="rose">Rose</option></select></label><label>Dashboard layout <select id="prefLayout"><option value="">Standard</option><option value="compact">Compact</option><option value="focus">Focus (courses and tasks first)</option></select></label><label>Focus minutes <input id="prefFocus" type="number" min="5" max="120" required></label><label>Break minutes <input id="prefBreak" type="number" min="1" max="60" required></label></div>
+          <button class="primary-button">Save preferences</button></form></div>
+        <div class="panel"><h2>Reminders</h2><p class="muted">Reminders work while StudySpace is open. Keep this tab or app running.</p><div class="reminder-row"><label><input type="checkbox" id="studyOn"> Daily study reminder</label><input type="time" id="studyTime" aria-label="Daily study reminder time"></div><div class="reminder-row"><label><input type="checkbox" id="examOn"> Upcoming exams</label><input type="time" id="examTime" aria-label="Upcoming exams time"></div><div class="reminder-row"><label><input type="checkbox" id="taskOn"> Pending tasks</label><input type="time" id="taskTime" aria-label="Pending tasks time"></div><label>Remind me about exams this many days ahead <input type="number" id="examAhead" min="1" max="60"></label><button class="soft-button" id="allowNotify">Allow notifications</button><p class="tiny-note" id="notifyStatus"></p></div>
+        <div class="panel backup-panel"><h2>Local data backup</h2><p class="muted">Export your data and uploaded files as one backup, then restore it on this or another device.</p><div class="backup-actions"><button class="primary-button" id="exportBtn">↓ Export backup</button><label class="secondary-button file-label">↑ Restore backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><p class="tiny-note" id="lastBackup"></p>
+          <h2>Restore points</h2><p class="muted">Copies of your data (not files) saved in this browser, daily and before each restore.</p>
+          <div class="rev-form"><select id="restorePoint" aria-label="Restore point"></select><button class="secondary-button" id="restoreBtn">Restore this point</button></div>
+          <button class="soft-button" id="reportBtn">Download study report (CSV)</button></div>
+        <div class="panel"><h2>About this version</h2><p class="muted">StudySpace 1.0 · Personal, local-first study dashboard.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="modal">
+    <form method="dialog" id="taskForm">
+      <div class="modal-heading"><div><div class="eyebrow">ADD TO YOUR LIST</div><h2>New task</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Task name<input id="taskName" required maxlength="90" placeholder="e.g. Revise matrix operations"></label>
+      <label>Course<select id="taskCourse"><option value="">General / personal</option></select></label>
+      <label>Due date<input id="taskDate" type="date"></label>
+      <label>Priority<select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveTask" value="default">Add task</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="courseDialog" class="modal">
+    <form method="dialog" id="courseForm">
+      <div class="modal-heading"><div><div class="eyebrow">GROW YOUR LIBRARY</div><h2>New course</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Course name<input id="courseName" required maxlength="60" placeholder="e.g. IIT Madras BS"></label>
+      <label>Short description<input id="courseDescription" maxlength="100" placeholder="e.g. Mathematics & Statistics"></label>
+      <label>Subjects <span class="muted">(separate with commas)</span><input id="courseSubjects" maxlength="180" placeholder="e.g. Maths, Statistics, English"></label>
+      <label>Progress <span class="range-value" id="progressValue">0%</span><input id="courseProgress" type="range" min="0" max="100" value="0"></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveCourse" value="default">Add course</button></div>
+    </form>
+  </dialog>
+  <dialog id="examDialog" class="modal">
+    <form method="dialog" id="examForm">
+      <div class="modal-heading"><div><h2 id="examDialogTitle">New exam</h2></div><button class="close-button" value="cancel" aria-label="Close" formnovalidate>×</button></div>
+      <label>Exam name<input id="examName" required maxlength="80" placeholder="e.g. Statistics end term"></label>
+      <label>Course<select id="examCourse"></select></label>
+      <label>Exam date<input id="examDate" type="date" required></label>
+      <label>Start time (optional)<input id="examTime" type="time"></label>
+      <label>Syllabus and exam notes<textarea id="examNotes" rows="5" maxlength="5000"></textarea></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel" formnovalidate>Cancel</button><button class="primary-button" id="saveExam" value="default">Save exam</button></div>
+    </form>
+  </dialog>
+  <dialog id="noteDialog" class="modal">
+    <form method="dialog" id="noteForm">
+      <div class="modal-heading"><div><h2 id="noteDialogTitle">New note</h2></div><button class="close-button" value="cancel" aria-label="Close" formnovalidate>×</button></div>
+      <label>Title<input id="noteTitle" required maxlength="80"></label>
+      <label>Course<select id="noteCourse"></select></label>
+      <label>Topic (optional)<input id="noteTopic" maxlength="60" list="topicList"><datalist id="topicList"></datalist></label>
+      <label>Note<textarea id="noteBody" rows="10" maxlength="20000"></textarea></label>
+      <div class="modal-actions"><button class="secondary-button" value="cancel" formnovalidate>Cancel</button><button class="primary-button" value="default">Save note</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
